@@ -71,6 +71,18 @@ const FORM_COPY = {
   zh: { cta: '请求打印', sending: '正在发送…', error: '出现问题，请重试。', privacy: '请查看', privacyLink: '隐私政策', file: '你的文件' },
 };
 
+const REFERRAL_COPY = {
+  en: { label: 'Where did you hear about us?', placeholder: 'Select an option (optional)', options: [['search', 'Google / search engine'], ['reddit', 'Reddit'], ['discord', 'Discord'], ['social', 'Social media'], ['flyer', 'Flyer / physical advertisement'], ['word-of-mouth', 'Word of mouth'], ['ai-assistant', 'AI assistant (ChatGPT, Gemini, Claude, etc.)'], ['other', 'Other']] },
+  es: { label: '¿Cómo nos conociste?', placeholder: 'Selecciona una opción (opcional)', options: [['search', 'Google / motor de búsqueda'], ['reddit', 'Reddit'], ['discord', 'Discord'], ['social', 'Redes sociales'], ['flyer', 'Folleto / anuncio impreso'], ['word-of-mouth', 'Por recomendación'], ['ai-assistant', 'Asistente de IA (ChatGPT, Gemini, Claude, etc.)'], ['other', 'Otro']] },
+  'pt-br': { label: 'Como você conheceu nosso serviço?', placeholder: 'Selecione uma opção (opcional)', options: [['search', 'Google / mecanismo de busca'], ['reddit', 'Reddit'], ['discord', 'Discord'], ['social', 'Redes sociais'], ['flyer', 'Panfleto / anúncio impresso'], ['word-of-mouth', 'Indicação de alguém'], ['ai-assistant', 'Assistente de IA (ChatGPT, Gemini, Claude etc.)'], ['other', 'Outro']] },
+  fr: { label: 'Comment avez-vous découvert notre service ?', placeholder: 'Choisissez une option (facultatif)', options: [['search', 'Google / moteur de recherche'], ['reddit', 'Reddit'], ['discord', 'Discord'], ['social', 'Réseaux sociaux'], ['flyer', 'Flyer / publicité imprimée'], ['word-of-mouth', 'Bouche-à-oreille'], ['ai-assistant', 'Assistant IA (ChatGPT, Gemini, Claude, etc.)'], ['other', 'Autre']] },
+  de: { label: 'Wie haben Sie von uns erfahren?', placeholder: 'Option auswählen (optional)', options: [['search', 'Google / Suchmaschine'], ['reddit', 'Reddit'], ['discord', 'Discord'], ['social', 'Soziale Medien'], ['flyer', 'Flyer / gedruckte Werbung'], ['word-of-mouth', 'Mundpropaganda'], ['ai-assistant', 'KI-Assistent (ChatGPT, Gemini, Claude usw.)'], ['other', 'Sonstiges']] },
+  it: { label: 'Come hai conosciuto il nostro servizio?', placeholder: 'Seleziona un’opzione (facoltativo)', options: [['search', 'Google / motore di ricerca'], ['reddit', 'Reddit'], ['discord', 'Discord'], ['social', 'Social media'], ['flyer', 'Volantino / pubblicità stampata'], ['word-of-mouth', 'Passaparola'], ['ai-assistant', 'Assistente IA (ChatGPT, Gemini, Claude, ecc.)'], ['other', 'Altro']] },
+  ja: { label: '当サービスをどこで知りましたか？', placeholder: '選択してください（任意）', options: [['search', 'Google / 検索エンジン'], ['reddit', 'Reddit'], ['discord', 'Discord'], ['social', 'ソーシャルメディア'], ['flyer', 'チラシ / 印刷広告'], ['word-of-mouth', '口コミ'], ['ai-assistant', 'AIアシスタント（ChatGPT、Gemini、Claude など）'], ['other', 'その他']] },
+  ko: { label: '어디에서 저희 서비스를 알게 되셨나요?', placeholder: '선택하세요 (선택 사항)', options: [['search', 'Google / 검색 엔진'], ['reddit', 'Reddit'], ['discord', 'Discord'], ['social', '소셜 미디어'], ['flyer', '전단지 / 인쇄 광고'], ['word-of-mouth', '입소문'], ['ai-assistant', 'AI 어시스턴트 (ChatGPT, Gemini, Claude 등)'], ['other', '기타']] },
+  zh: { label: '您是通过什么渠道了解到我们的？', placeholder: '请选择（选填）', options: [['search', 'Google / 搜索引擎'], ['reddit', 'Reddit'], ['discord', 'Discord'], ['social', '社交媒体'], ['flyer', '传单 / 线下广告'], ['word-of-mouth', '朋友推荐 / 口碑'], ['ai-assistant', 'AI 助手（ChatGPT、Gemini、Claude 等）'], ['other', '其他']] },
+};
+
 // Keep this date in sync with substantive homepage content changes.
 const HOME_INFO = {
   en: { updated: 'Last updated: November 26, 2026', pricingTitle: 'How pricing works', pricing: 'Each print is quoted individually based on filament used, printer time, quantity, and shipping. You receive the itemized quote by email and can approve it before anything is printed or charged. There are no fixed catalog prices.' },
@@ -287,7 +299,10 @@ function enhanceRequestFormMarkup(content, locale, route) {
 
   const privacyPrefix = copy.privacy ? `${copy.privacy} ` : '';
   const privacy = `<p class="form-privacy hint">${privacyPrefix}<a href="${routePath(locale, 'privacy-policy')}">${copy.privacyLink}</a>.</p>`;
-  return enhanced.replace(/(<button class="submit" type="submit">)/i, `${privacy}$1`);
+  const referralCopy = REFERRAL_COPY[locale] || REFERRAL_COPY.en;
+  const referralOptions = referralCopy.options.map(([value, label]) => `<option value="${value}">${label}</option>`).join('');
+  const referralField = `<div class="field referral-field"><label for="${formIdPrefix}-referral_source">${referralCopy.label}</label><select class="input" id="${formIdPrefix}-referral_source" name="referral_source"><option value="">${referralCopy.placeholder}</option>${referralOptions}</select></div>`;
+  return enhanced.replace(/(<button class="submit" type="submit">)/i, `${referralField}${privacy}$1`);
 }
 
 function addHomeCta(content, locale, route) {
