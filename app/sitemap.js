@@ -6,6 +6,6 @@ const updatedEnglishPages = new Set(['', 'article-filament', 'article-reliable-p
 export default function sitemap() {
   return languages.flatMap((language) => [...pages, ...(language === 'en' ? ['about', 'pricing', 'get-stl-printed', 'custom-3d-printing'] : [])].map((page) => ({
     url: `${base}/${language}${page ? `/${page}` : ''}`,
-    ...(page === '' || (language === 'en' && updatedEnglishPages.has(page)) ? { lastModified: new Date('2026-11-30') } : {}),
+    ...(page === '' || (language === 'en' && updatedEnglishPages.has(page)) ? { lastModified: new Date(language === 'en' && page === 'get-stl-printed' ? '2026-12-02' : '2026-11-30') } : {}),
   })));
 }
