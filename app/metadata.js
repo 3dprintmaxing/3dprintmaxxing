@@ -49,8 +49,8 @@ const SEARCH_INTENTS = {
   },
   'custom-3d-printing': {
     en: {
-      title: 'Custom 3D Printing Service for One-Off Parts & Prototypes | 3dprintmaxxing',
-      description: 'Need a custom 3D print? Get an individual FDM quote for one-off parts, prototypes, and hobby projects, with approval before printing and mail delivery.',
+      title: 'Custom 3D Printing Service 2026: Independent FDM Print Shop | 3dprintmaxxing',
+      description: 'Independent one-person FDM 3D print service (2026): price formula uses $2.50 per print hour, 1-5 day turnaround depending on distance, parts mailed anywhere.',
     },
   },
   blog: {
